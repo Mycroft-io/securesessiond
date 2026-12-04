@@ -1,0 +1,35 @@
+# all keys are optional, these are the defaults
+
+# where guacd connects
+listen = "0.0.0.0:3389"
+# "token": every connection needs a signed token (see README). the only safe choice.
+# "insecure-username": also route plain rdp clients by the username they send, with no
+#   authentication before their session starts. trusted networks / vpn only, see README.
+routing = "token"
+# shared hmac key with the backend that mints tokens, at least 32 bytes.
+# optional with routing = "insecure-username": if it's missing, tokens are refused
+key_file = "/etc/securesessiond/key"
+auth_socket = "/run/securesessiond/auth.sock"
+pam_service = "securesessiond"
+session_cmd = ["/usr/bin/startplasma-wayland"]
+# each session's krdpserver gets port_base + n on 127.0.0.1
+port_base = 33900
+max_sessions = 64
+# never start sessions for system users
+min_uid = 1000
+# initial virtual screen size
+width = 1920
+height = 1080
+ready_timeout_secs = 90
+# create the user a valid token names if they don't exist yet (useradd: own group and home,
+# no password, no other groups). only token logins ever create users, never insecure-username
+create_users = false
+# only names with this prefix are created, so a token can't make `admin` or a typo
+create_prefix = "u_"
+# refuse to create more once this many accounts with the prefix exist
+max_created_users = 500
+useradd = "/usr/sbin/useradd"
+# GET /status: uptime, cpu, memory, disk and session count as json, for the backend. needs the
+# key file: requests must send `Authorization: Bearer <securesessiond subkey status>`.
+# plain http, so keep it on loopback behind whatever terminates tls. empty turns it off
+status_listen = "127.0.0.1:3390"

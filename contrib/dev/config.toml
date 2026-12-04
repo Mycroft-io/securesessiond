@@ -1,0 +1,8 @@
+# dev config: run as yourself, see README
+listen = "127.0.0.1:3389"
+key_file = "contrib/dev/key"
+# not /tmp: the login pam stack trusts whatever answers on this socket
+auth_socket = "/run/securesessiond-dev/auth.sock"
+session_cmd = ["contrib/dev/session.sh"]
+width = 1280
+height = 800
